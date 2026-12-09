@@ -11,10 +11,44 @@ using System.Windows.Forms;
 
 namespace SmartDesktopApp.Features.Group2
 {
-    public class UC_Group2 : UserControl
+    public class UC_Group2 : UserControl, Core.ITranslatable
     {
+        private Label G2_lblTitle;
+
         public UC_Group2()
         {
+            InitializeComponent(); // 檢查這行有沒有被刪掉或漏掉！
+            RefreshUI(); // 一載入這個畫面時，就先套用目前的語系
+        }
+
+        private void InitializeComponent()
+        {
+            this.G2_lblTitle = new System.Windows.Forms.Label();
+            this.SuspendLayout();
+            // 
+            // G2_lblTitle
+            // 
+            this.G2_lblTitle.AutoSize = true;
+            this.G2_lblTitle.Font = new System.Drawing.Font("新細明體", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.G2_lblTitle.Location = new System.Drawing.Point(20, 20);
+            this.G2_lblTitle.Name = "G2_lblTitle";
+            this.G2_lblTitle.Size = new System.Drawing.Size(216, 23);
+            this.G2_lblTitle.TabIndex = 0;
+            this.G2_lblTitle.Text = "第2組：專注計時器1";
+            // 
+            // UC_Group2
+            // 
+            this.Controls.Add(this.G2_lblTitle);
+            this.Name = "UC_Group2";
+            this.Size = new System.Drawing.Size(800, 500);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+        public void RefreshUI()
+        {
+            // 把這組畫面上所有固定顯示文字的控制項，都從 LanguageManager 取值
+            G2_lblTitle.Text = Core.LanguageManager.GetString("G2_lblTitle");
             
         }
     }

@@ -11,12 +11,45 @@ using System.Windows.Forms;
 
 namespace SmartDesktopApp.Features.Group7
 {
-    public class UC_Group7 : UserControl
+    public class UC_Group7 : UserControl, Core.ITranslatable
     {
+        private Label G7_lblTitle;
+
         public UC_Group7()
         {
+            InitializeComponent(); // 檢查這行有沒有被刪掉或漏掉！
+            RefreshUI(); // 一載入這個畫面時，就先套用目前的語系
+        }
+
+        private void InitializeComponent()
+        {
+            this.G7_lblTitle = new System.Windows.Forms.Label();
+            this.SuspendLayout();
+            // 
+            // G7_lblTitle
+            // 
+            this.G7_lblTitle.AutoSize = true;
+            this.G7_lblTitle.Font = new System.Drawing.Font("新細明體", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.G7_lblTitle.Location = new System.Drawing.Point(20, 20);
+            this.G7_lblTitle.Name = "G7_lblTitle";
+            this.G7_lblTitle.Size = new System.Drawing.Size(234, 23);
+            this.G7_lblTitle.TabIndex = 0;
+            this.G7_lblTitle.Text = " 第7組：天氣空氣看板";
+            // 
+            // UC_Group7
+            // 
+            this.Controls.Add(this.G7_lblTitle);
+            this.Name = "UC_Group7";
+            this.Size = new System.Drawing.Size(800, 500);
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
-    
+        public void RefreshUI()
+        {
+            // 把這組畫面上所有固定顯示文字的控制項，都從 LanguageManager 取值
+            G7_lblTitle.Text = Core.LanguageManager.GetString("G7_lblTitle");
+
+        }
     }
 }

@@ -108,6 +108,16 @@ namespace SmartDesktopApp
 
             // 3. 底部狀態列
             this.lblStatus.Text = Core.LanguageManager.GetString("LBL_STATUS_READY");
+            
+            // 4. 通知目前畫面上開啟中的子模組一起切換語系
+            foreach (Control ctrl in mainContentPanel.Controls)
+            {
+                if (ctrl is Core.ITranslatable module)
+                {
+                    module.RefreshUI();
+                }
+            }
+
         }
         
         private void cboLanguages_SelectedIndexChanged(object sender, EventArgs e)
