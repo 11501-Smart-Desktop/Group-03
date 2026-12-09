@@ -28,26 +28,27 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
+            this.G1_lblTitle = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // label1
+            // G1_lblTitle
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("新細明體", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label1.Location = new System.Drawing.Point(-4, 57);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(125, 23);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "第一組作品";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
+            this.G1_lblTitle.AutoSize = true;
+            this.G1_lblTitle.Font = new System.Drawing.Font("新細明體", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.G1_lblTitle.Location = new System.Drawing.Point(20, 20);
+            this.G1_lblTitle.Name = "G1_lblTitle";
+            this.G1_lblTitle.Size = new System.Drawing.Size(216, 23);
+            this.G1_lblTitle.TabIndex = 0;
+            this.G1_lblTitle.Text = "第1組：教學示範區1";
+            this.G1_lblTitle.Click += new System.EventHandler(this.label1_Click);
             // 
             // UC_Group1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.G1_lblTitle);
             this.Name = "UC_Group1";
+            this.Size = new System.Drawing.Size(800, 500);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -55,6 +56,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label G1_lblTitle;
     }
 }
