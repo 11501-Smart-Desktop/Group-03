@@ -33,9 +33,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+    <!-- 這是舊版的寫法，請把它刪除或註解掉 -->
+    <!--
+	<Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
+	-->
+    <!-- 注意：這裡絕對不寫 Version 屬性，版本會完全交給剛剛建好的「中央廚房」統籌！ -->
+    <PackageReference Include="Newtonsoft.Json" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -49,6 +54,33 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Features\Group10\UC_Group10.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group2\UC_Group2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group3\UC_Group3.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group4\UC_Group4.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group5\UC_Group5.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group6\UC_Group6.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group7\UC_Group7.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group8\UC_Group8.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Features\Group9\UC_Group9.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -70,6 +102,33 @@
     <Compile Include="Features\Home\UC_Home.Designer.cs">
       <DependentUpon>UC_Home.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Features\Group10\UC_Group10.resx">
+      <DependentUpon>UC_Group10.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group2\UC_Group2.resx">
+      <DependentUpon>UC_Group2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group3\UC_Group3.resx">
+      <DependentUpon>UC_Group3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group4\UC_Group4.resx">
+      <DependentUpon>UC_Group4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group5\UC_Group5.resx">
+      <DependentUpon>UC_Group5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group6\UC_Group6.resx">
+      <DependentUpon>UC_Group6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group7\UC_Group7.resx">
+      <DependentUpon>UC_Group7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group8\UC_Group8.resx">
+      <DependentUpon>UC_Group8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\Group9\UC_Group9.resx">
+      <DependentUpon>UC_Group9.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -91,6 +150,72 @@
     <None Include="Core\en-US.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <Content Include="Features\Group2\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group2\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group1\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group10\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group3\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group4\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group5\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group6\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group7\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group8\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group9\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Home\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group1\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group10\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group3\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group4\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group5\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group6\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group7\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group8\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Group9\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Features\Home\zh-TW.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -108,5 +233,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

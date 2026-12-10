@@ -1,4 +1,13 @@
 ﻿using SmartDesktopApp.Features.Group1;
+using SmartDesktopApp.Features.Group2;
+using SmartDesktopApp.Features.Group3;
+using SmartDesktopApp.Features.Group4;
+using SmartDesktopApp.Features.Group5;
+using SmartDesktopApp.Features.Group6;
+using SmartDesktopApp.Features.Group7;
+using SmartDesktopApp.Features.Group8;
+using SmartDesktopApp.Features.Group9;
+using SmartDesktopApp.Features.Group10;
 using SmartDesktopApp.Features.Home;
 using System;
 using System.Collections.Generic;
@@ -25,7 +34,7 @@ namespace SmartDesktopApp
             string systemLang = System.Globalization.CultureInfo.CurrentCulture.Name;
 
             // 3. 決定要載入哪一個語系檔
-            string finalLang = "en-US"; // 預設為英文 (Fallback)
+            string finalLang = "zh-TW"; // 預設為繁體中文英文
 
             // 檢查我們有沒有對應系統語系的 JSON 檔 (例如有無 zh-TW.json)
             // 這裡我們比對 AvailableLanguages 字典裡的 Value (檔案名稱)
@@ -44,8 +53,6 @@ namespace SmartDesktopApp
 
             // 5. 填充 ComboBox 並將選單指到目前載入的語系
             FillLanguageComboBox(finalLang);
-
-            ShowModule(new UC_Home());
 
             // 讓程式一打開，右邊就顯示首頁模組
             ShowModule(new UC_Home());
@@ -75,15 +82,20 @@ namespace SmartDesktopApp
 
         private void btnHome_Click(object sender, EventArgs e)
         {
+            // 載入首頁模組
             ShowModule(new UC_Home());
             lblStatus.Text = "● 系統就緒 | 請選擇功能模組";
         }
         private void RefreshUI()
         {
-            // 這裡就是「解耦」：不再直接打字，而是去查字典
+            // 1. 視窗標題與副標題
+            this.Text = Core.LanguageManager.GetString("SYS_TITLE");
             this.lblMainTitle.Text = Core.LanguageManager.GetString("SYS_TITLE");
             this.lblSubtitle.Text = Core.LanguageManager.GetString("SYS_SUBTITLE");
+
+            // 2. 導覽列按鈕 (首頁 + 第1組教學示範 + 第2至10組學生模組)
             this.btnHome.Text = Core.LanguageManager.GetString("BTN_HOME");
+            this.btnModule1.Text = Core.LanguageManager.GetString("BTN_GROUP1"); // 第1組：教學示範區
             this.btnModule2.Text = Core.LanguageManager.GetString("BTN_GROUP2");
             this.btnModule3.Text = Core.LanguageManager.GetString("BTN_GROUP3");
             this.btnModule4.Text = Core.LanguageManager.GetString("BTN_GROUP4");
@@ -93,7 +105,19 @@ namespace SmartDesktopApp
             this.btnModule8.Text = Core.LanguageManager.GetString("BTN_GROUP8");
             this.btnModule9.Text = Core.LanguageManager.GetString("BTN_GROUP9");
             this.btnModule10.Text = Core.LanguageManager.GetString("BTN_GROUP10");
+
+            // 3. 底部狀態列
             this.lblStatus.Text = Core.LanguageManager.GetString("LBL_STATUS_READY");
+            
+            // 4. 通知目前畫面上開啟中的子模組一起切換語系
+            foreach (Control ctrl in mainContentPanel.Controls)
+            {
+                if (ctrl is Core.ITranslatable module)
+                {
+                    module.RefreshUI();
+                }
+            }
+
         }
         
         private void cboLanguages_SelectedIndexChanged(object sender, EventArgs e)
@@ -137,7 +161,12 @@ namespace SmartDesktopApp
 
         private void btnModule2_Click(object sender, EventArgs e)
         {
+            // 1. 執行切換到第2組：專注計時器模組
+            ShowModule(new UC_Group2());
+            //lblStatus.Text = "● 目前正在執行：第2組：專注計時器";
 
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP2_RUNNING");
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -147,6 +176,96 @@ namespace SmartDesktopApp
             string shortVersion = $"{version.Major}.{version.Minor}.{version.Build}";
             // 或者，如果您有設計一個 label 用來顯示版本：
             lblSubtitle.Text= $"大灣高中 × 沙崙高中 聯名專案 v{shortVersion}" ;
+        }
+
+        private void btnModule1_Click_1(object sender, EventArgs e)
+        {
+            // 1. 執行切換到老師的教學示範模組
+            ShowModule(new UC_Group1());
+            //lblStatus.Text = "● 目前正在執行：第1組 - 教學示範區";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP1_RUNNING");
+        }
+
+        private void btnModule3_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第3組：生活待辦清單模組
+            ShowModule(new UC_Group3());
+            //lblStatus.Text = "● 目前正在執行：第3組：生活待辦清單";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP3_RUNNING");
+        }
+
+        private void btnModule4_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第4組：成績數據分析模組
+            ShowModule(new UC_Group4());
+            //lblStatus.Text = "● 目前正在執行：第4組：成績數據分析";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP4_RUNNING");
+        }
+
+        private void btnModule5_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第5組：零用錢管理模組
+            ShowModule(new UC_Group5());
+            //lblStatus.Text = "● 目前正在執行：第5組：零用錢管理";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP5_RUNNING");
+        }
+
+        private void btnModule6_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第6組：2048 小遊戲模組
+            ShowModule(new UC_Group6());
+            //lblStatus.Text = "● 目前正在執行：第6組：2048 小遊戲";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP6_RUNNING");
+        }
+
+        private void btnModule7_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第7組：天氣空氣看板模組
+            ShowModule(new UC_Group7());
+            //lblStatus.Text = "● 目前正在執行：第7組：天氣空氣看板";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP7_RUNNING");
+        }
+
+        private void btnModule8_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第8組：智慧密碼產生模組
+            ShowModule(new UC_Group8());
+            //lblStatus.Text = "● 目前正在執行：第8組：智慧密碼產生";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP8_RUNNING");
+        }
+
+        private void btnModule9_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第9組：硬體狀態監控模組
+            ShowModule(new UC_Group9());
+            //lblStatus.Text = "● 目前正在執行：第9組：硬體狀態監控";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP9_RUNNING");
+        }
+
+        private void btnModule10_Click(object sender, EventArgs e)
+        {
+            // 1. 執行切換到第10組：口袋單字卡模組
+            ShowModule(new UC_Group10());
+            //lblStatus.Text = "● 目前正在執行：第10組：口袋單字卡";
+
+            // 2. 同步更新狀態列文字（建議也用多語系 Key）
+            lblStatus.Text = Core.LanguageManager.GetString("LBL_GROUP10_RUNNING");
         }
     }
 }

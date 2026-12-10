@@ -28,33 +28,33 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
+            this.home_lblTitle = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // label1
+            // home_lblTitle
             // 
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("新細明體", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(798, 548);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "歡迎使用智慧桌面";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.home_lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.home_lblTitle.Font = new System.Drawing.Font("新細明體", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.home_lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.home_lblTitle.Name = "home_lblTitle";
+            this.home_lblTitle.Size = new System.Drawing.Size(800, 500);
+            this.home_lblTitle.TabIndex = 0;
+            this.home_lblTitle.Text = "歡迎使用智慧桌面";
+            this.home_lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // UC_Home
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.home_lblTitle);
             this.Name = "UC_Home";
-            this.Size = new System.Drawing.Size(798, 548);
+            this.Size = new System.Drawing.Size(800, 500);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label home_lblTitle;
     }
 }
